@@ -187,12 +187,21 @@ function renderQtyControl(p) {
     </div>`;
 }
 
+/* Label badge per kategori */
+const CATEGORY_LABEL = {
+  "green-bean": "Green Bean",
+  "roasted":    "Roasted",
+  "ground":     "Ground",
+};
+
 /* P2 #20 — data-id dipakai Quick View */
 function renderCard(p) {
+  const catLabel = CATEGORY_LABEL[p.category] || p.category;
   return `
     <div class="card" data-category="${p.category}" data-id="${p.id}">
       <div class="img-wrap" role="button" tabindex="0" aria-label="Quick view ${p.name}" onclick="openQuickView(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' ')openQuickView(${p.id})">
         <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" ${imgFallback}>
+        <span class="card-category-badge" aria-hidden="true">${catLabel}</span>
         <div class="quick-view-hint" aria-hidden="true">🔍 Quick View</div>
       </div>
       <div class="card-body">
