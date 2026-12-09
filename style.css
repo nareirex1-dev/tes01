@@ -686,7 +686,8 @@ nav ul a:hover::after {
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   padding: 10px 12px;
-  overflow: hidden;    /* tidak perlu scroll, teks wrap */
+  overflow: hidden;
+  flex: 1;             /* dorong price-block + order control selalu ke bawah */
 }
 .spec-label {
   font-size: 0.6rem;
