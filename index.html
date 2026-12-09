@@ -5,12 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Alra Berjaya Abadi — Premium Indonesian coffee bean exporter. Single-origin arabica & robusta with transparent EXW, FOB, CFR, CIF pricing and worldwide shipping."
+      content="Alra Berjaya Abadi — Premium Indonesian coffee bean exporter. Single-origin arabica &amp; robusta with transparent EXW, FOB, CFR, CIF pricing and worldwide shipping."
     />
     <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- P0 #7 — Open Graph -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://alraberjayaabadi.com/" />
+    <meta property="og:title"       content="Alra Berjaya Abadi — Premium Indonesian Coffee Export" />
+    <meta property="og:description" content="Single-origin arabica &amp; robusta green bean, roasted, and ground coffee. Transparent FOB/EXW pricing. Worldwide export shipping." />
+    <meta property="og:image"       content="https://alraberjayaabadi.com/image/banner_hero.webp" />
+
+    <!-- P0 #7 — Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="Alra Berjaya Abadi — Premium Indonesian Coffee Export" />
+    <meta name="twitter:description" content="Single-origin arabica &amp; robusta green bean, roasted, and ground coffee. Transparent FOB/EXW pricing. Worldwide export shipping." />
+    <meta name="twitter:image"       content="https://alraberjayaabadi.com/image/banner_hero.webp" />
+
     <link rel="icon" type="image/webp" href="image/logo.webp" />
     <link rel="preload" as="image" href="image/banner_hero.webp" />
-    <link rel="stylesheet" href="style.css" />
+    <!-- P0 #10 — cache-busting query string -->
+    <link rel="stylesheet" href="style.css?v=1" />
     <title>Alra Berjaya Abadi - Premium Coffee Export</title>
   </head>
   <body>
@@ -29,12 +44,17 @@
         <li><a href="#howto">How to Order</a></li>
         <li><a href="#about">About</a></li>
         <li class="cart-li">
-          <button class="cart-btn" onclick="openCart()">
-            🛒 Cart <span id="cart-count">0</span>
+          <!-- P0 #8 — type="button" -->
+          <button type="button" class="cart-btn" onclick="openCart()">
+            🛒 Cart
+            <!-- P0 #2 — aria-live="polite" agar screen reader umumkan perubahan qty -->
+            <span id="cart-count" aria-live="polite" aria-atomic="true">0</span>
           </button>
         </li>
         <li class="menu-li">
+          <!-- P0 #8 — type="button" -->
           <button
+            type="button"
             class="menu-btn"
             id="menu-btn"
             aria-label="Open menu"
@@ -57,7 +77,7 @@
     <section class="hero" id="home">
       <div class="hero-content">
         <h1>Find Your <span>Dream Coffee</span></h1>
-        <p>Premium Indonesian Coffee Beans — Exported Worldwide by <span style="white-space:nowrap"></span>Alra Berjaya Abadi</span></p>
+        <p>Premium Indonesian Coffee Beans — Exported Worldwide by <span style="white-space:nowrap">Alra Berjaya Abadi</span></p>
         <a href="#catalog">View Catalog</a>
       </div>
     </section>
@@ -68,31 +88,32 @@
       <p class="section-sub">Selected quality beans from across Indonesia</p>
       <div class="marquee">
         <div class="marquee-track">
-          <!-- Set 1 (asli) -->
+          <!-- Set 1 (asli) — gambar 1 & 2 tanpa lazy (above-the-fold candidate);
+               gambar 3–6 pakai loading="lazy" sesuai P0 #9 -->
           <div class="marquee-group">
-            <div class="item"><img src="image/1.webp" alt="Coffee 1" /></div>
-            <div class="item"><img src="image/2.webp" alt="Coffee 2" /></div>
-            <div class="item"><img src="image/3.webp" alt="Coffee 3" /></div>
-            <div class="item"><img src="image/4.webp" alt="Coffee 4" /></div>
-            <div class="item"><img src="image/5.webp" alt="Coffee 5" /></div>
-            <div class="item"><img src="image/6.webp" alt="Coffee 6" /></div>
+            <div class="item"><img src="image/1.webp" alt="Arabica Gayo green bean" decoding="async" /></div>
+            <div class="item"><img src="image/2.webp" alt="Robusta Lampung green bean" decoding="async" /></div>
+            <div class="item"><img src="image/3.webp" alt="Roasted arabica coffee bean" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/4.webp" alt="Roasted robusta coffee bean" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/5.webp" alt="Ground coffee fine blend" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/6.webp" alt="Coffee export packaging" loading="lazy" decoding="async" /></div>
           </div>
           <!-- Set 2 & 3: duplikat agar loop berjalan mulus (disembunyikan dari screen reader) -->
           <div class="marquee-group" aria-hidden="true">
-            <div class="item"><img src="image/1.webp" alt="" /></div>
-            <div class="item"><img src="image/2.webp" alt="" /></div>
-            <div class="item"><img src="image/3.webp" alt="" /></div>
-            <div class="item"><img src="image/4.webp" alt="" /></div>
-            <div class="item"><img src="image/5.webp" alt="" /></div>
-            <div class="item"><img src="image/6.webp" alt="" /></div>
+            <div class="item"><img src="image/1.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/2.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/3.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/4.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/5.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/6.webp" alt="" loading="lazy" decoding="async" /></div>
           </div>
           <div class="marquee-group" aria-hidden="true">
-            <div class="item"><img src="image/1.webp" alt="" /></div>
-            <div class="item"><img src="image/2.webp" alt="" /></div>
-            <div class="item"><img src="image/3.webp" alt="" /></div>
-            <div class="item"><img src="image/4.webp" alt="" /></div>
-            <div class="item"><img src="image/5.webp" alt="" /></div>
-            <div class="item"><img src="image/6.webp" alt="" /></div>
+            <div class="item"><img src="image/1.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/2.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/3.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/4.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/5.webp" alt="" loading="lazy" decoding="async" /></div>
+            <div class="item"><img src="image/6.webp" alt="" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </div>
@@ -102,12 +123,12 @@
     <section class="howto" id="howto">
       <div style="text-align: center">
         <h2 class="section-title">How to <span>Order</span></h2>
-        <p class="section-sub">Easy ordering via catalog & shopping cart</p>
+        <p class="section-sub">Easy ordering via catalog &amp; shopping cart</p>
       </div>
       <div class="steps">
         <div class="step">
           <div class="num">1</div>
-          <h3>Choose Product & Package</h3>
+          <h3>Choose Product &amp; Package</h3>
           <p>Pick your favorite coffee and select the pricing term: EXW, FOB, CFR, or CIF.</p>
         </div>
         <div class="step">
@@ -151,7 +172,7 @@
             sustainability, and shared prosperity.
           </p>
           <ul>
-            <li>Selected arabica & robusta coffee beans</li>
+            <li>Selected arabica &amp; robusta coffee beans</li>
             <li>Transparent export pricing: EXW, FOB, CFR, CIF</li>
             <li>Worldwide export shipping</li>
             <li>Long-term partnership with local farmers</li>
@@ -246,7 +267,7 @@
     <footer>
       <div class="footer-inner">
         <div class="footer-brand">
-          <img src="image/logo.webp" alt="Alra Berjaya Abadi Logo" />
+          <img src="image/logo.webp" alt="Alra Berjaya Abadi Logo" loading="lazy" decoding="async" />
           <div>
             <div class="footer-name">ALRA <span>BERJAYA ABADI</span></div>
             <div class="footer-tag">Premium Coffee Export</div>
@@ -264,22 +285,28 @@
     <aside class="cart-panel" id="cart-panel">
       <div class="cart-header">
         <h2>Order <span>Cart</span></h2>
-        <button class="close-cart" onclick="closeCart()">&times;</button>
+        <!-- P0 #8 — type="button" -->
+        <button type="button" class="close-cart" onclick="closeCart()" aria-label="Close cart">&times;</button>
       </div>
       <div class="cart-items" id="cart-items">
         <p class="cart-empty">Your cart is empty.</p>
       </div>
       <div class="cart-footer">
+        <!-- P0 #4 — id untuk label "Total" / "Total (partial) *" -->
         <div class="cart-total">
-          <span>Total</span>
+          <span id="cart-total-label">Total</span>
           <span id="cart-total">$ 0.00</span>
         </div>
-        <button class="checkout-btn" id="checkout-btn" onclick="checkoutWA()" disabled>
+        <!-- P0 #4 — catatan asterisk muncul jika ada item Price on Request -->
+        <p class="cart-total-note" id="cart-total-note"></p>
+        <!-- P0 #8 — type="button" -->
+        <button type="button" class="checkout-btn" id="checkout-btn" onclick="checkoutWA()" disabled>
           💬 Order via WhatsApp
         </button>
       </div>
     </aside>
 
-    <script src="script.js"></script>
+    <!-- P0 #10 — cache-busting query string -->
+    <script src="script.js?v=1"></script>
   </body>
 </html>

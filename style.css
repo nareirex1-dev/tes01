@@ -982,12 +982,21 @@ nav ul a:hover::after {
   display: flex;
   justify-content: space-between;
   font-weight: 800;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
   font-size: 1.1rem;
   color: #fff;
 }
 .cart-total span:last-child {
   color: var(--yellow);
+}
+/* P0 #4 — catatan kecil di bawah total jika ada item Price on Request */
+.cart-total-note {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 10px;
+  min-height: 1em; /* pertahankan ruang agar layout tidak melompat */
+  line-height: 1.4;
 }
 .checkout-btn {
   width: 100%;

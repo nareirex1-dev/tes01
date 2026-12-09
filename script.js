@@ -1,9 +1,6 @@
 /* ========== CONFIG ========== */
 const WA_NUMBER = "6285388441135";
 
-/* ========== PRICE TERM: FOB only ========== */
-const PRICE_TERM = "FOB (Free On Board)";
-
 /* ========== PRODUCT DATA ========== */
 /* Nilai spesifikasi di bawah adalah contoh wajar untuk kopi green bean —
    WAJIB disesuaikan dengan hasil lab / kontrak aktual sebelum dipublikasikan. */
@@ -116,6 +113,9 @@ function saveCart() {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   } catch (e) {}
 }
+
+/* P0 #1 — loadCart: hitung ulang harga dari pricePerMT atau basePrice
+   sesuai unit yang tersimpan per-item, bukan selalu ikut minOrderUnit. */
 function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY) || "null");
@@ -123,12 +123,15 @@ function loadCart() {
       cart = saved
         .filter((c) => c && c.qty > 0 && products.some((p) => p.id === c.id))
         .map((c) => {
-          /* selalu sinkronkan harga & info dari data produk terbaru */
           const p = products.find((p) => p.id === c.id);
+          /* gunakan unit yang tersimpan; fallback ke minOrderUnit jika tidak ada */
+          const unit = c.unit || p.minOrderUnit;
+          /* harga dihitung ulang sesuai unit — bukan selalu basePrice */
+          const price = unit === "MT" ? (p.pricePerMT ?? 0) : (p.basePrice ?? 0);
           return {
             ...c,
-            price:        p.minOrderUnit === "MT" ? (p.pricePerMT ?? 0) : (p.basePrice ?? 0),
-            unit:         p.minOrderUnit,
+            unit,
+            price,
             package:      p.priceTerm,
             packageLabel: p.priceTermLabel,
           };
@@ -141,12 +144,15 @@ function loadCart() {
 const usd = (n) =>
   "$ " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function priceOf(product) {
-  return product.basePrice ?? 0;
-}
-
 /* ========== RENDER CATALOG ========== */
+/* P0 #5 — Reset selectedUnit di awal renderProducts() agar state unit
+   lama tidak bocor saat katalog di-render ulang di masa depan. */
 function renderProducts() {
+  /* bersihkan selectedUnit untuk semua produk yang akan dirender */
+  products.forEach((p) => {
+    delete selectedUnit[p.id];
+  });
+
   const grid = document.getElementById("product-grid");
   grid.innerHTML = products
     .map((p) => {
@@ -201,21 +207,21 @@ function renderProducts() {
         ${p.pricePerMT && p.minOrderUnit === "kg" ? `
         <div class="unit-toggle">
           <span>Order in:</span>
-          <button class="unit-btn active" id="unit-kg-${p.id}" onclick="setUnit(${p.id},'kg')">kg</button>
-          <button class="unit-btn" id="unit-mt-${p.id}" onclick="setUnit(${p.id},'MT')">MT</button>
+          <button type="button" class="unit-btn active" id="unit-kg-${p.id}" onclick="setUnit(${p.id},'kg')">kg</button>
+          <button type="button" class="unit-btn" id="unit-mt-${p.id}" onclick="setUnit(${p.id},'MT')">MT</button>
         </div>
         ` : ""}
         <div class="qty-control">
-          <button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
+          <button type="button" onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
           <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}"
             oninput="validateQty(${p.id})"
             onblur="clampQty(${p.id})"
             onkeydown="if(event.key==='Enter') this.blur()"
             aria-label="Quantity">
           <span class="qty-unit" id="unit-label-${p.id}">${p.minOrderUnit}</span>
-          <button onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
+          <button type="button" onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
         </div>
-        <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        <button type="button" class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
       </div>
     </div>
   `;
@@ -282,17 +288,28 @@ function changeQty(id, delta) {
 }
 
 /* ========== ADD TO CART ========== */
+/* P0 #3 — Clamp qty ke [minQty, 9999] sebelum push ke cart,
+   lalu sinkronkan nilai input dengan nilai yang sudah di-clamp. */
 function addToCart(id) {
   const p = products.find((x) => x.id === id);
-  const qty = parseInt(document.getElementById(`qty-${id}`).value);
   const unit = selectedUnit[id] || p.minOrderUnit;
+  const minQty = getMinQty(p, unit);
 
-  // harga sesuai unit yang dipilih
+  /* clamp qty sebelum dipakai */
+  let qty = parseInt(document.getElementById(`qty-${id}`).value);
+  if (isNaN(qty) || qty < minQty) qty = minQty;
+  if (qty > 9999) qty = 9999;
+  /* sinkronkan input agar tampil nilai yang sudah di-clamp */
+  document.getElementById(`qty-${id}`).value = qty;
+
+  /* harga sesuai unit yang dipilih */
   const unitPrice = unit === "MT" ? (p.pricePerMT ?? 0) : (p.basePrice ?? 0);
 
   const existing = cart.find((c) => c.id === id);
   if (existing) {
     existing.qty += qty;
+    /* pastikan qty gabungan tidak melebihi 9999 */
+    if (existing.qty > 9999) existing.qty = 9999;
   } else {
     cart.push({
       id:           p.id,
@@ -300,7 +317,7 @@ function addToCart(id) {
       img:          p.img,
       package:      p.priceTerm,
       packageLabel: p.priceTermLabel,
-      price:        unitPrice ?? 0,
+      price:        unitPrice,
       unit:         unit,
       qty:          qty,
     });
@@ -310,18 +327,26 @@ function addToCart(id) {
 }
 
 /* ========== UPDATE CART UI ========== */
+/* P0 #2 — cart-count menampilkan total qty (sum semua c.qty), bukan cart.length.
+   P0 #4 — jika ada item price=0, label total jadi "Total (partial) *" + catatan. */
 function updateCart() {
   saveCart();
-  const itemsEl = document.getElementById("cart-items");
-  const countEl = document.getElementById("cart-count");
-  const totalEl = document.getElementById("cart-total");
+  const itemsEl    = document.getElementById("cart-items");
+  const countEl    = document.getElementById("cart-count");
+  const totalEl    = document.getElementById("cart-total");
+  const totalLabel = document.getElementById("cart-total-label");
+  const totalNote  = document.getElementById("cart-total-note");
   const checkoutBtn = document.getElementById("checkout-btn");
 
-  countEl.textContent = cart.length;
+  /* P0 #2 — total qty, bukan jumlah baris */
+  const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+  countEl.textContent = totalQty;
 
   if (cart.length === 0) {
     itemsEl.innerHTML = `<p class="cart-empty">Your cart is empty.</p>`;
     totalEl.textContent = "$ 0.00";
+    if (totalLabel) totalLabel.textContent = "Total";
+    if (totalNote)  totalNote.textContent  = "";
     checkoutBtn.disabled = true;
     return;
   }
@@ -336,14 +361,26 @@ function updateCart() {
         <span class="pkg">${c.package}</span>
         <div class="sub">${c.qty} ${c.unit} × ${c.price ? usd(c.price) : "Price on Request"} = <b>${c.price ? usd(c.qty * c.price) : "-"}</b></div>
       </div>
-      <button class="remove" onclick="removeItem(${i})">Remove</button>
+      <button type="button" class="remove" onclick="removeItem(${i})">Remove</button>
     </div>
   `,
     )
     .join("");
 
-  const total = cart.reduce((s, c) => s + c.qty * c.price, 0);
-  totalEl.textContent = usd(total);
+  const hasPoR      = cart.some((c) => c.price === 0);
+  const totalAmount = cart.reduce((s, c) => s + c.qty * c.price, 0);
+
+  /* P0 #4 — tunjukkan label & catatan "partial" jika ada item Price on Request */
+  if (totalLabel) {
+    totalLabel.textContent = hasPoR ? "Total (partial) *" : "Total";
+  }
+  totalEl.textContent = usd(totalAmount);
+  if (totalNote) {
+    totalNote.textContent = hasPoR
+      ? "* One or more items are priced on request — final total will be confirmed by our team."
+      : "";
+  }
+
   checkoutBtn.disabled = false;
 }
 
@@ -413,21 +450,24 @@ function checkoutWA() {
 }
 
 /* ========== MARQUEE: JEDA SAAT DISENTUH (di HP tidak ada hover) ========== */
-const marqueeBox = document.querySelector(".marquee");
+/* P0 #6 — tambah touchcancel agar animasi resume saat gesture dibatalkan */
+const marqueeBox   = document.querySelector(".marquee");
 const marqueeTrack = document.querySelector(".marquee-track");
 if (marqueeBox && marqueeTrack) {
   marqueeBox.addEventListener(
     "touchstart",
-    () => {
-      marqueeTrack.style.animationPlayState = "paused";
-    },
+    () => { marqueeTrack.style.animationPlayState = "paused"; },
     { passive: true },
   );
   marqueeBox.addEventListener(
     "touchend",
-    () => {
-      marqueeTrack.style.animationPlayState = "";
-    },
+    () => { marqueeTrack.style.animationPlayState = ""; },
+    { passive: true },
+  );
+  /* P0 #6 — resume animasi jika gesture dibatalkan sistem (mis. notifikasi masuk) */
+  marqueeBox.addEventListener(
+    "touchcancel",
+    () => { marqueeTrack.style.animationPlayState = ""; },
     { passive: true },
   );
 }
