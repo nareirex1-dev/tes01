@@ -18,7 +18,7 @@ const products = [
   {
     id: 1,
     name: "GREEN BEAN ARABICA",
-    category: "arabica",
+    category: "green-bean",
     specs: {
       variety:     "Gayo / Mandailing / Java / Kintamani",
       origin:      "Aceh / Sumatra / West Java / East Java",
@@ -36,7 +36,7 @@ const products = [
   {
     id: 2,
     name: "GREEN BEAN ROBUSTA",
-    category: "robusta",
+    category: "green-bean",
     specs: {
       variety:     "Lampung / Dampit",
       origin:      "Lampung / East Java",
