@@ -160,9 +160,19 @@ function renderPriceBlock(p) {
   return `<div class="price-block">
     <div class="price-term-label">🚢 ${pr.label} · ${pr.port}</div>
     ${pr.perMT ? `
-      <div class="price-main"><span class="price-currency">USD</span>${pr.perMT.toLocaleString("en-US")}<small>per Metric Ton (MT)</small></div>
-      <div class="price-divider"></div>
-      <div class="price-alt"><span class="price-currency-sm">USD</span>${pr.perKg}<small>per kg</small></div>
+      <div class="price-rows">
+        <div class="price-row">
+          <span class="price-badge">USD</span>
+          <span class="price-number">${pr.perMT.toLocaleString("en-US")}</span>
+          <span class="price-unit">/ MT</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-row price-row--sm">
+          <span class="price-badge price-badge--sm">USD</span>
+          <span class="price-number price-number--sm">${pr.perKg}</span>
+          <span class="price-unit price-unit--sm">/ kg</span>
+        </div>
+      </div>
     ` : `<div class="price-on-request">Price on Request</div>`}
   </div>`;
 }
