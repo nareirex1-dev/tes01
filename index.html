@@ -3,10 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta
-      name="description"
-      content="Alra Berjaya Abadi — Premium Indonesian coffee bean exporter. Single-origin arabica &amp; robusta with transparent EXW, FOB, CFR, CIF pricing and worldwide shipping."
-    />
+    <meta name="description" content="Alra Berjaya Abadi — Premium Indonesian coffee bean exporter. Single-origin arabica &amp; robusta with transparent EXW, FOB, CFR, CIF pricing and worldwide shipping." />
     <meta name="theme-color" content="#0a0a0a" />
 
     <!-- Open Graph -->
@@ -22,20 +19,85 @@
     <meta name="twitter:description" content="Single-origin arabica &amp; robusta green bean, roasted, and ground coffee. Transparent FOB/EXW pricing. Worldwide export shipping." />
     <meta name="twitter:image"       content="https://alraberjayaabadi.com/image/banner_hero.webp" />
 
+    <!-- P2 #23 — Structured Data JSON-LD: Organization + Product -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://alraberjayaabadi.com/#organization",
+          "name": "Alra Berjaya Abadi",
+          "url": "https://alraberjayaabadi.com/",
+          "logo": "https://alraberjayaabadi.com/image/logo.webp",
+          "description": "Premium Indonesian coffee bean exporter — single-origin arabica and robusta with worldwide shipping.",
+          "email": "alraberjayaabadi@gmail.com",
+          "telephone": "+6285388441135",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "ID"
+          },
+          "sameAs": [
+            "https://instagram.com/PT_ALRA_BERJAYA_ABADI",
+            "https://www.facebook.com/share/18sLG4NeVe/"
+          ]
+        },
+        {
+          "@type": "Product",
+          "name": "Green Bean Arabica",
+          "description": "Grade 1 single-origin arabica green bean from Gayo, Mandailing, Java, and Kintamani. Full Wash / Natural / Honey / Wet Hulled process.",
+          "image": "https://alraberjayaabadi.com/image/green_bean_arabica.webp",
+          "brand": { "@type": "Brand", "name": "Alra Berjaya Abadi" },
+          "offers": { "@type": "Offer", "priceCurrency": "USD", "price": "27000", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "27000", "priceCurrency": "USD", "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "TNE" } }, "availability": "https://schema.org/InStock", "seller": { "@id": "https://alraberjayaabadi.com/#organization" } }
+        },
+        {
+          "@type": "Product",
+          "name": "Green Bean Robusta",
+          "description": "Grade 1 robusta green bean from Lampung and Dampit, East Java.",
+          "image": "https://alraberjayaabadi.com/image/green_bean_robusta.webp",
+          "brand": { "@type": "Brand", "name": "Alra Berjaya Abadi" },
+          "offers": { "@type": "Offer", "priceCurrency": "USD", "price": "18000", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "18000", "priceCurrency": "USD", "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "TNE" } }, "availability": "https://schema.org/InStock", "seller": { "@id": "https://alraberjayaabadi.com/#organization" } }
+        },
+        {
+          "@type": "Product",
+          "name": "Roasted Coffee Bean Arabica",
+          "description": "Grade 1 roasted arabica from Gayo / Mandailing / Java / Kintamani. Light, medium, and dark roast available.",
+          "image": "https://alraberjayaabadi.com/image/roasted_coffee_bean_arabica.webp",
+          "brand": { "@type": "Brand", "name": "Alra Berjaya Abadi" },
+          "offers": { "@type": "Offer", "priceCurrency": "USD", "price": "43", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "43", "priceCurrency": "USD", "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KGM" } }, "availability": "https://schema.org/InStock", "seller": { "@id": "https://alraberjayaabadi.com/#organization" } }
+        },
+        {
+          "@type": "Product",
+          "name": "Roasted Coffee Bean Robusta",
+          "description": "Grade 1 roasted robusta from Lampung and Dampit. Light, medium, and dark roast available.",
+          "image": "https://alraberjayaabadi.com/image/roasted_coffee_bean_robusta.webp",
+          "brand": { "@type": "Brand", "name": "Alra Berjaya Abadi" },
+          "offers": { "@type": "Offer", "priceCurrency": "USD", "price": "27", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "27", "priceCurrency": "USD", "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KGM" } }, "availability": "https://schema.org/InStock", "seller": { "@id": "https://alraberjayaabadi.com/#organization" } }
+        },
+        {
+          "@type": "Product",
+          "name": "Grounded Coffee",
+          "description": "Premium ground coffee — Extra Coarse, Medium, and Fine grind sizes available.",
+          "image": "https://alraberjayaabadi.com/image/roasted_grounded_coffee.webp",
+          "brand": { "@type": "Brand", "name": "Alra Berjaya Abadi" },
+          "offers": { "@type": "Offer", "priceCurrency": "USD", "price": "27", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "27", "priceCurrency": "USD", "referenceQuantity": { "@type": "QuantitativeValue", "value": "1", "unitCode": "KGM" } }, "availability": "https://schema.org/InStock", "seller": { "@id": "https://alraberjayaabadi.com/#organization" } }
+        }
+      ]
+    }
+    </script>
+
     <link rel="icon" type="image/webp" href="image/logo.webp" />
     <link rel="preload" as="image" href="image/banner_hero.webp" />
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <title>Alra Berjaya Abadi - Premium Coffee Export</title>
   </head>
   <body>
-    <!-- P1 #16 — Skip-link: lewati navbar langsung ke konten utama.
-         Hanya terlihat saat di-fokus (keyboard/screen reader). -->
+    <!-- Skip-link -->
     <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- ===== NAVBAR ===== -->
     <nav>
       <a href="#home" class="brand">
-        <!-- P1 #14 — onerror fallback pada logo navbar -->
         <img src="image/logo.webp" alt="Alra Berjaya Abadi Logo" class="logo-img"
              onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2242%22 height=%2242%22 viewBox=%220 0 42 42%22%3E%3Ccircle cx=%2221%22 cy=%2221%22 r=%2221%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" />
         <span class="brand-text">
@@ -47,6 +109,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#catalog">Catalog</a></li>
         <li><a href="#howto">How to Order</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#about">About</a></li>
         <li class="cart-li">
           <button type="button" class="cart-btn" onclick="openCart()">
@@ -55,30 +118,23 @@
           </button>
         </li>
         <li class="menu-li">
-          <button
-            type="button"
-            class="menu-btn"
-            id="menu-btn"
-            aria-label="Open menu"
-            aria-expanded="false"
-            onclick="toggleMenu()"
-          >
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
             <span></span><span></span><span></span>
           </button>
         </li>
       </ul>
       <div class="mobile-menu" id="mobile-menu">
-        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#home"    onclick="closeMenu()">Home</a>
         <a href="#catalog" onclick="closeMenu()">Catalog</a>
-        <a href="#howto" onclick="closeMenu()">How to Order</a>
-        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#howto"   onclick="closeMenu()">How to Order</a>
+        <a href="#faq"     onclick="closeMenu()">FAQ</a>
+        <a href="#about"   onclick="closeMenu()">About</a>
       </div>
     </nav>
 
-    <!-- id="main-content" adalah target skip-link (P1 #16) -->
     <main id="main-content">
 
-      <!-- ===== HERO / BANNER ===== -->
+      <!-- ===== HERO ===== -->
       <section class="hero" id="home">
         <div class="hero-content">
           <h1>Find Your <span>Dream Coffee</span></h1>
@@ -87,34 +143,20 @@
         </div>
       </section>
 
-      <!-- ===== GALLERY (MARQUEE — GAMBAR BERJALAN) ===== -->
+      <!-- ===== GALLERY ===== -->
       <section class="gallery">
         <h2 class="section-title">Our Coffee <span>Gallery</span></h2>
         <p class="section-sub">Selected quality beans from across Indonesia</p>
         <div class="marquee">
           <div class="marquee-track">
-            <!-- Set 1 (asli) — gambar 1 & 2 eager (atas fold); 3–6 lazy -->
             <div class="marquee-group">
-              <div class="item"><img src="image/1.webp" alt="Arabica Gayo green bean"
-                   decoding="async"
-                   onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
-              <div class="item"><img src="image/2.webp" alt="Robusta Lampung green bean"
-                   decoding="async"
-                   onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
-              <div class="item"><img src="image/3.webp" alt="Roasted arabica coffee bean"
-                   loading="lazy" decoding="async"
-                   onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
-              <div class="item"><img src="image/4.webp" alt="Roasted robusta coffee bean"
-                   loading="lazy" decoding="async"
-                   onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
-              <div class="item"><img src="image/5.webp" alt="Ground coffee fine blend"
-                   loading="lazy" decoding="async"
-                   onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
-              <div class="item"><img src="image/6.webp" alt="Coffee export packaging"
-                   loading="lazy" decoding="async"
-                   onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
+              <div class="item"><img src="image/1.webp" alt="Arabica Gayo green bean" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
+              <div class="item"><img src="image/2.webp" alt="Robusta Lampung green bean" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
+              <div class="item"><img src="image/3.webp" alt="Roasted arabica coffee bean" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
+              <div class="item"><img src="image/4.webp" alt="Roasted robusta coffee bean" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
+              <div class="item"><img src="image/5.webp" alt="Ground coffee fine blend"   loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
+              <div class="item"><img src="image/6.webp" alt="Coffee export packaging"    loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
             </div>
-            <!-- Set 2 & 3: duplikat loop (disembunyikan dari screen reader) -->
             <div class="marquee-group" aria-hidden="true">
               <div class="item"><img src="image/1.webp" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
               <div class="item"><img src="image/2.webp" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" /></div>
@@ -137,31 +179,15 @@
 
       <!-- ===== HOW TO ORDER ===== -->
       <section class="howto" id="howto">
-        <div style="text-align: center">
+        <div style="text-align:center">
           <h2 class="section-title">How to <span>Order</span></h2>
           <p class="section-sub">Easy ordering via catalog &amp; shopping cart</p>
         </div>
         <div class="steps">
-          <div class="step">
-            <div class="num">1</div>
-            <h3>Choose Product &amp; Package</h3>
-            <p>Pick your favorite coffee and select the pricing term: EXW, FOB, CFR, or CIF.</p>
-          </div>
-          <div class="step">
-            <div class="num">2</div>
-            <h3>Set Quantity</h3>
-            <p>Choose the quantity according to the minimum order of each product.</p>
-          </div>
-          <div class="step">
-            <div class="num">3</div>
-            <h3>Add to Cart</h3>
-            <p>Click "Add to Cart" to save your order.</p>
-          </div>
-          <div class="step">
-            <div class="num">4</div>
-            <h3>Checkout via WhatsApp</h3>
-            <p>Open the cart and click "Order via WhatsApp". Your message is auto-filled.</p>
-          </div>
+          <div class="step"><div class="num">1</div><h3>Choose Product &amp; Package</h3><p>Pick your favorite coffee and select the pricing term: EXW, FOB, CFR, or CIF.</p></div>
+          <div class="step"><div class="num">2</div><h3>Set Quantity</h3><p>Choose the quantity according to the minimum order of each product.</p></div>
+          <div class="step"><div class="num">3</div><h3>Add to Cart</h3><p>Click "Add to Cart" to save your order.</p></div>
+          <div class="step"><div class="num">4</div><h3>Checkout via WhatsApp</h3><p>Open the cart and click "Order via WhatsApp". Your message is auto-filled.</p></div>
         </div>
       </section>
 
@@ -171,7 +197,148 @@
           <h2 class="section-title">Product <span>Catalog</span></h2>
           <p class="section-sub">Prices in FOB (Free On Board) terms (USD)</p>
         </div>
+
+        <!-- P2 #19 — Search bar + filter chips -->
+        <div class="catalog-controls">
+          <div class="search-wrap">
+            <label for="product-search" class="visually-hidden">Search products</label>
+            <input type="search" id="product-search" class="search-input"
+              placeholder="🔍  Search products…"
+              oninput="onSearchInput(this.value)"
+              aria-label="Search products" />
+          </div>
+          <div class="filter-chips" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-chip active" data-filter="all"     aria-pressed="true"  onclick="setFilter('all')">All</button>
+            <button type="button" class="filter-chip"        data-filter="arabica" aria-pressed="false" onclick="setFilter('arabica')">Arabica</button>
+            <button type="button" class="filter-chip"        data-filter="robusta" aria-pressed="false" onclick="setFilter('robusta')">Robusta</button>
+            <button type="button" class="filter-chip"        data-filter="roasted" aria-pressed="false" onclick="setFilter('roasted')">Roasted</button>
+            <button type="button" class="filter-chip"        data-filter="ground"  aria-pressed="false" onclick="setFilter('ground')">Ground</button>
+          </div>
+        </div>
+
         <div class="grid" id="product-grid"></div>
+      </section>
+
+      <!-- ===== FAQ & SHIPPING TERMS (P2 #22) ===== -->
+      <section class="faq-section" id="faq">
+        <div class="faq-inner">
+          <div class="catalog-head">
+            <h2 class="section-title">FAQ &amp; <span>Shipping Terms</span></h2>
+            <p class="section-sub">Everything you need to know before placing an order</p>
+          </div>
+
+          <div class="faq-columns">
+
+            <!-- Column 1: Price Terms -->
+            <div class="faq-group">
+              <h3 class="faq-group-title">📦 Price Terms</h3>
+              <div class="faq-list">
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What is EXW (Ex Works)?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p><strong>EXW</strong> means the seller makes the goods available at their premises. The buyer is responsible for all transportation costs and risks from that point. It's the lowest-cost option for the seller but requires the buyer to arrange their own freight and export clearance.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What is FOB (Free On Board)?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p><strong>FOB</strong> means the seller delivers the goods onto the vessel at the named port (e.g., Belawan or Tanjung Priok). The seller covers export clearance and local transportation to port. The buyer covers ocean freight, insurance, and all costs once the cargo is on board.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What is CFR (Cost and Freight)?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p><strong>CFR</strong> means the seller pays the cost of freight to bring the goods to the destination port. The risk transfers to the buyer once goods are loaded on the vessel. The buyer is responsible for insurance and import clearance at destination.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What is CIF (Cost, Insurance and Freight)?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p><strong>CIF</strong> is similar to CFR but the seller also covers marine insurance for the goods during transit. This is the most common term for international coffee trade. The buyer handles import duties and inland transportation at destination.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Column 2: MOQ & Lead Time -->
+            <div class="faq-group">
+              <h3 class="faq-group-title">🚢 MOQ &amp; Lead Time</h3>
+              <div class="faq-list">
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What is the Minimum Order Quantity (MOQ)?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>MOQ varies by product:</p>
+                    <ul>
+                      <li><strong>Green Bean Arabica &amp; Robusta:</strong> 15 MT per shipment</li>
+                      <li><strong>Roasted Coffee Bean Arabica:</strong> 500 kg per order</li>
+                      <li><strong>Roasted Coffee Bean Robusta:</strong> 100 kg per order</li>
+                      <li><strong>Grounded Coffee:</strong> 100 kg per order</li>
+                    </ul>
+                    <p>Contact us via WhatsApp for smaller trial orders — we'll do our best to accommodate.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What is the typical lead time?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Lead time depends on the product and destination:</p>
+                    <ul>
+                      <li><strong>Green Bean:</strong> 7–14 business days after payment confirmation</li>
+                      <li><strong>Roasted / Ground:</strong> 14–21 business days (includes roasting &amp; packaging)</li>
+                    </ul>
+                    <p>Ocean freight to destination port typically adds 15–30 days depending on the route.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    What payment methods are accepted?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>We accept international wire transfer (T/T) and Letter of Credit (L/C) for large orders. A 30% deposit is typically required to confirm production, with the balance payable before shipment. Please contact us to discuss payment terms that work for both parties.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+                    Can I request a sample before ordering?
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes — we can send product samples (green bean, roasted, or ground) for quality evaluation. Sample quantities are typically 1–2 kg per product. The buyer covers courier costs. Contact us via WhatsApp or email to arrange a sample shipment.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div><!-- /faq-columns -->
+        </div>
       </section>
 
       <!-- ===== ABOUT ===== -->
@@ -179,14 +346,8 @@
         <div class="about-grid">
           <div>
             <h2>About <span>Alra Berjaya Abadi</span></h2>
-            <p>
-              <strong>Alra Berjaya Abadi</strong> is an Indonesian coffee export company committed to
-              delivering premium quality coffee beans to the international market.
-            </p>
-            <p>
-              We work directly with local farmers across the archipelago to ensure quality,
-              sustainability, and shared prosperity.
-            </p>
+            <p><strong>Alra Berjaya Abadi</strong> is an Indonesian coffee export company committed to delivering premium quality coffee beans to the international market.</p>
+            <p>We work directly with local farmers across the archipelago to ensure quality, sustainability, and shared prosperity.</p>
             <ul>
               <li>Selected arabica &amp; robusta coffee beans</li>
               <li>Transparent export pricing: EXW, FOB, CFR, CIF</li>
@@ -194,74 +355,45 @@
               <li>Long-term partnership with local farmers</li>
             </ul>
             <div class="sosmed">
-              <a href="https://instagram.com/PT_ALRA_BERJAYA_ABADI" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+              <a href="https://instagram.com/PT_ALRA_BERJAYA_ABADI" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <span class="sosmed-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
                 </span>
-                <span class="sosmed-text">
-                  <span class="sosmed-name">Instagram</span>
-                  <span class="sosmed-handle">@PT_ALRA_BERJAYA_ABADI</span>
-                </span>
+                <span class="sosmed-text"><span class="sosmed-name">Instagram</span><span class="sosmed-handle">@PT_ALRA_BERJAYA_ABADI</span></span>
               </a>
-              <a href="https://wa.me/6285388441135" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+              <a href="https://wa.me/6285388441135" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                 <span class="sosmed-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                 </span>
-                <span class="sosmed-text">
-                  <span class="sosmed-name">WhatsApp</span>
-                  <span class="sosmed-handle">+62 853-8844-1135</span>
-                </span>
+                <span class="sosmed-text"><span class="sosmed-name">WhatsApp</span><span class="sosmed-handle">+62 853-8844-1135</span></span>
               </a>
-              <a href="mailto:alraberjayaabadi@gmail.com" title="Email" aria-label="Email">
+              <a href="mailto:alraberjayaabadi@gmail.com" aria-label="Email">
                 <span class="sosmed-icon">
-                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
-                  </svg>
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
                 </span>
-                <span class="sosmed-text">
-                  <span class="sosmed-name">Email</span>
-                  <span class="sosmed-handle">alraberjayaabadi@gmail.com</span>
-                </span>
+                <span class="sosmed-text"><span class="sosmed-name">Email</span><span class="sosmed-handle">alraberjayaabadi@gmail.com</span></span>
               </a>
-              <a href="https://www.facebook.com/share/18sLG4NeVe/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
+              <a href="https://www.facebook.com/share/18sLG4NeVe/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <span class="sosmed-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
                 </span>
-                <span class="sosmed-text">
-                  <span class="sosmed-name">Facebook</span>
-                  <span class="sosmed-handle">Alra Berjaya Abadi</span>
-                </span>
+                <span class="sosmed-text"><span class="sosmed-name">Facebook</span><span class="sosmed-handle">Alra Berjaya Abadi</span></span>
               </a>
             </div>
           </div>
           <div class="about-img">
-            <!-- P1 #14 — onerror fallback -->
-            <img
-              src="image/logo.webp"
-              alt="About Alra Berjaya Abadi"
-              width="1200"
-              height="800"
-              loading="lazy"
-              decoding="async"
-              onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'"
-            />
+            <img src="image/logo.webp" alt="About Alra Berjaya Abadi" width="1200" height="800" loading="lazy" decoding="async"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" />
           </div>
         </div>
       </section>
 
-    </main><!-- /main-content -->
+    </main>
 
     <!-- ===== FOOTER ===== -->
     <footer>
       <div class="footer-inner">
         <div class="footer-brand">
-          <!-- P1 #14 — onerror fallback -->
           <img src="image/logo.webp" alt="Alra Berjaya Abadi Logo" loading="lazy" decoding="async"
                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" />
           <div>
@@ -270,8 +402,7 @@
           </div>
         </div>
         <div class="footer-copy">
-          © <span id="year">2026</span> <span>Alra Berjaya Abadi</span> — Premium Coffee Export.
-          All Rights Reserved.
+          © <span id="year">2026</span> <span>Alra Berjaya Abadi</span> — Premium Coffee Export. All Rights Reserved.
         </div>
       </div>
     </footer>
@@ -283,9 +414,7 @@
         <h2>Order <span>Cart</span></h2>
         <button type="button" class="close-cart" onclick="closeCart()" aria-label="Close cart">&times;</button>
       </div>
-      <div class="cart-items" id="cart-items">
-        <p class="cart-empty">Your cart is empty.</p>
-      </div>
+      <div class="cart-items" id="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
       <div class="cart-footer">
         <div class="cart-total">
           <span id="cart-total-label">Total</span>
@@ -298,6 +427,24 @@
       </div>
     </aside>
 
-    <script src="script.js?v=2"></script>
+    <!-- ===== P2 #20 — QUICK VIEW MODAL ===== -->
+    <div class="qv-overlay" id="qv-overlay" onclick="closeQuickView()"></div>
+    <div class="qv-modal" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-name">
+      <button type="button" class="qv-close" id="qv-close" onclick="closeQuickView()" aria-label="Close quick view">&times;</button>
+      <div class="qv-body">
+        <div class="qv-img-wrap">
+          <img id="qv-img" src="" alt="" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22%3E%3Crect width=%22400%22 height=%22400%22 fill=%22%231a1a1a%22/%3E%3C/svg%3E'" />
+        </div>
+        <div class="qv-info">
+          <h2 id="qv-name"></h2>
+          <div id="qv-spec"></div>
+          <div id="qv-price"></div>
+          <button type="button" class="add-btn qv-add-btn" id="qv-add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
   </body>
 </html>
