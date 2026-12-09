@@ -174,21 +174,28 @@ function renderQtyControl(p) {
       <button type="button" class="unit-btn active" id="unit-kg-${p.id}" onclick="setUnit(${p.id},'kg')">kg</button>
       <button type="button" class="unit-btn" id="unit-mt-${p.id}" onclick="setUnit(${p.id},'MT')">MT</button>
     </div>` : "";
+
   return `
-    <div class="min-order" id="min-order-${p.id}">Min. order: ${p.minOrder} ${p.minOrderUnit}</div>
-    ${unitToggle}
-    <div class="qty-control">
-      <button type="button" onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
-      <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}"
-        aria-label="Quantity" aria-describedby="min-order-${p.id}"
-        oninput="validateQty(${p.id})" onblur="clampQty(${p.id})"
-        onkeydown="if(event.key==='Enter') this.blur()">
-      <span class="qty-unit" id="unit-label-${p.id}">${p.minOrderUnit}</span>
-      <button type="button" onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
-    </div>
-    <div class="card-actions">
-      <button type="button" class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
-      <button type="button" class="download-btn" onclick="downloadSpec(${p.id})" title="Download Specification">📄 Spec</button>
+    <div class="card-order">
+      <div class="card-order-top">
+        <div class="min-order" id="min-order-${p.id}">Min. ${p.minOrder} ${p.minOrderUnit}</div>
+        ${unitToggle}
+      </div>
+      <div class="qty-row">
+        <div class="qty-control">
+          <button type="button" onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
+          <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}"
+            aria-label="Quantity" aria-describedby="min-order-${p.id}"
+            oninput="validateQty(${p.id})" onblur="clampQty(${p.id})"
+            onkeydown="if(event.key==='Enter') this.blur()">
+          <span class="qty-unit" id="unit-label-${p.id}">${p.minOrderUnit}</span>
+          <button type="button" onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          <button type="button" class="download-btn" onclick="downloadSpec(${p.id})" title="Download Specification">📄</button>
+        </div>
+      </div>
     </div>`;
 }
 
