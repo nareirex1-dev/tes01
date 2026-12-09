@@ -206,20 +206,22 @@ function renderQtyControl(p) {
     </div>`;
 }
 
-/* Label badge per kategori */
-const CATEGORY_LABEL = {
-  "green-bean": "Green Bean",
-  "roasted":    "Roasted",
-  "ground":     "Ground",
+/* object-position optimal per produk berdasarkan komposisi foto */
+const IMG_POSITION = {
+  1: "center center",  /* green bean arabica  — biji rapat full frame */
+  2: "center center",  /* green bean robusta  — biji rapat full frame */
+  3: "center center",  /* roasted arabica     — biji rapat full frame */
+  4: "center 60%",     /* roasted robusta     — karung goni, subjek tengah-bawah */
+  5: "center 35%",     /* grounded coffee     — sendok + bubuk, subjek tengah-atas */
 };
 
-/* P2 #20 — data-id dipakai Quick View */
 function renderCard(p) {
-  const catLabel = CATEGORY_LABEL[p.category] || p.category;
+  const catLabel  = CATEGORY_LABEL[p.category] || p.category;
+  const imgPos    = IMG_POSITION[p.id] || "center center";
   return `
     <div class="card" data-category="${p.category}" data-id="${p.id}">
       <div class="img-wrap" role="button" tabindex="0" aria-label="Quick view ${p.name}" onclick="openQuickView(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' ')openQuickView(${p.id})">
-        <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" ${imgFallback}>
+        <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" style="object-position:${imgPos}" ${imgFallback}>
         <span class="card-category-badge" aria-hidden="true">${catLabel}</span>
         <div class="quick-view-hint" aria-hidden="true">🔍 Quick View</div>
       </div>
@@ -449,6 +451,15 @@ function openQuickView(id) {
 
   imgEl.src = p.img;
   imgEl.alt = p.name;
+  /* object-position per produk disesuaikan komposisi foto masing-masing */
+  const imgPosition = {
+    1: "center center",  /* green bean arabica  — biji rapat full frame */
+    2: "center center",  /* green bean robusta  — biji rapat full frame */
+    3: "center center",  /* roasted arabica     — biji rapat full frame */
+    4: "center 60%",     /* roasted robusta     — karung goni, subjek tengah-bawah */
+    5: "center 35%",     /* grounded coffee     — sendok + bubuk, subjek tengah-atas */
+  };
+  imgEl.style.objectPosition = imgPosition[p.id] || "center center";
   nameEl.textContent = p.name;
   specEl.innerHTML   = renderSpecTable(p);
   priceEl.innerHTML  = renderPriceBlock(p);

@@ -1442,23 +1442,22 @@ nav ul a:hover::after {
 }
 .qv-body {
   display: grid;
-  grid-template-columns: 55% 45%;  /* gambar lebih dominan */
-  overflow: hidden;                 /* body sendiri tidak scroll */
+  grid-template-columns: 52% 48%;
+  overflow: hidden;
   max-height: 88vh;
 }
 .qv-img-wrap {
   position: relative;
   background: #111;
-  min-height: 400px;
-  display: flex;
-  align-items: stretch;
   overflow: hidden;
+  /* tinggi mengikuti kolom info, min cukup untuk landscape 900x600 */
+  min-height: 360px;
 }
 .qv-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 30%;  /* crop sedikit dari atas, tampilkan bagian tengah biji */
   display: block;
 }
 .qv-info {
