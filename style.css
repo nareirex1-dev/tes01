@@ -741,6 +741,11 @@ nav ul a:hover::after {
   border: 1px solid rgba(255, 196, 0, 0.18);
   border-left: 3px solid var(--yellow);
   border-radius: 10px;
+  min-height: 90px;        /* tinggi minimum seragam di semua card */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
 }
 .price-term-label {
   font-size: 0.6rem;
@@ -748,8 +753,11 @@ nav ul a:hover::after {
   letter-spacing: 1.5px;
   color: var(--yellow);
   font-weight: 800;
-  margin-bottom: 7px;
+  margin-bottom: 0;
   opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .price-rows {
   display: flex;
